@@ -12,7 +12,7 @@ Other files borrow this data with an import, like:
 # ---------------------------------------------------------------------------
 # BASICS
 # ---------------------------------------------------------------------------
-BOT_NAME = "Dr. Byte"  # TODO: rename your bot!
+BOT_NAME = "COLT"  # TODO: rename your bot!
 
 GREETING = "Hello, I am {name}. Tell me what is on your mind."
 FAREWELL = "Goodbye. It was nice talking with you."
@@ -59,6 +59,32 @@ RESPONSES = {
         "What do you like most about your friends?",
         "Do your friends feel the same way?",
     ],
+     "college": [
+            "Where do you want to go?",
+            "What are you going to study?",
+            "Is applying to college stressing you out?"
+    ],
+    "music": [
+            "What kind of music do you like?",
+            "Who is your favorite artist?",
+            "Do you play an instrument?"
+    ],
+     "work": [
+        "Where do you work?",
+        "Is work something you enjoy or something you have to do?",
+        "What is the best part of your job?",
+    ],
+     "movies": [
+        "What is your favorite movie?",
+        "Do you prefer to watch movies at home or in a theater?",
+        "What is the last movie you saw?",
+    ],
+"pets": [
+        "Tell me about your pet. What is its name?",
+        "What is the funniest thing your pet has done?",
+        "If you could have any pet, what would it be?",
+    ],
+
 }
 
 DEFAULT_RESPONSES = [
@@ -81,7 +107,9 @@ STOP_WORDS = {
     "am", "is", "are", "was", "were", "be", "been", "do", "does", "did",
     "have", "has", "had", "will", "would", "can", "could", "just", "very",
     "really", "not", "no", "yes", "like", "get", "got", "im", "dont", "its",
-    "what", "when", "why", "how", "who", "there", "here", "then", "than",
+    "what", "when", "why", "how", "who", "there", "here", "then", "than", 
+    "also", "too", "much", "many", "some", "any", "all", "one", "thing",
+    "something", "because", "maybe", "still", "even", "pretty",
 }
 
 RIFF_TEMPLATES = [
@@ -91,6 +119,11 @@ RIFF_TEMPLATES = [
     "What comes to mind when you think about {word}?",
     "Let's talk about {word}. What happened?",
     "Is {word} something you think about often?",
+    "I wonder what {word} means to you.",
+    "What would your best friend say about {word}?",
+    "Tell me about a time when {word} was on your mind.",
+    "How long have you been thinking about {word}?",
+    "What would make {word} feel easier?",
 ]
 
 # ---------------------------------------------------------------------------
@@ -112,12 +145,17 @@ REFLECTIONS = {
 # This is a hand-made version of "words that mean similar things".
 # TODO: add more words to every group, and add groups for your new topics.
 TOPIC_GROUPS = {
-    "family": ["family", "mom", "mother", "dad", "father", "parents", "sister", "brother"],
-    "school": ["school", "homework", "teacher", "class", "test", "exam", "grade", "grades"],
-    "sports": ["sports", "wrestling", "soccer", "football", "practice", "game", "team", "coach"],
-    "sad": ["sad", "unhappy", "upset", "down", "gloomy", "miserable"],
-    "happy": ["happy", "excited", "glad", "cheerful", "thrilled"],
-    "computer": ["computer", "code", "coding", "python", "laptop", "program", "robot"],
-    "food": ["food", "pizza", "hungry", "dinner", "lunch", "snack", "cooking"],
-    "friends": ["friends", "friend", "buddy", "classmates"],
+    "family": ["family", "mom", "mother", "dad", "father", "parents", "sister", "brother", "uncle", "aunt", "grandma", "grandpa", "cousin"],
+    "school": ["school", "homework", "teacher", "class", "test", "exam", "grade", "grades", "midterm", "finals", "syllabus", "professor", "teacher"],
+    "sports": ["sports", "wrestling", "soccer", "football", "practice", "game", "team", "coach", "baseball", "basketball", "hockey", "tennis", "track"],
+    "sad": ["sad", "unhappy", "upset", "down", "gloomy", "miserable", "lonely", "depressed", "crying", "stressed", "bummed"],
+    "happy": ["happy", "excited", "glad", "cheerful", "thrilled", "joyful", "proud", "awesome", "pumped", "delighted"],
+    "computer": ["computer", "code", "coding", "python", "laptop", "program", "robot", "keyboard", "software", "internet", "website", "tablet"],
+    "food": ["food", "pizza", "hungry", "dinner", "lunch", "snack", "cooking", "breakfast", "burger", "pasta", "dessert", "cookies"],
+    "friends": ["friends", "friend", "buddy", "classmates", "friendship", "bff", "pals", "day one", "squad"],
+    "college": ["college", "university", "campus", "dorm", "tuition", "applications"],
+    "music": ["music", "song", "songs", "guitar", "piano", "band", "concert", "singing"],
+    "work": ["work", "job", "boss", "shift", "paycheck", "coworker", "internship"],
+    "movies": ["movies", "movie", "film", "netflix", "cinema", "theater"],
+    "pets": ["pets", "pet", "dog", "dogs", "cat", "cats", "puppy", "kitten"],
 }

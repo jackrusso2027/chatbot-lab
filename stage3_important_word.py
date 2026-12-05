@@ -18,16 +18,21 @@ from chat_loop import run_chat
 from persona import RESPONSES, DEFAULT_RESPONSES, STOP_WORDS, RIFF_TEMPLATES
 from stage2_word_lists import clean_words   # reuse your Stage 2 function!
 
-
 def find_important_word(words):
+
+    best = None
+    for word in words:
+        if word not in STOP_WORDS:
+            if best is None or len(word) > len(best):
+                best = word
+    return best
+
+
     """Return the most important word in the list, or None if there is none.
 
     VERSION 1 (works now): the first word that is not a boring stop word.
     """
-    for word in words:
-        if word not in STOP_WORDS:
-            return word
-    return None
+     
 
     # TODO 1 (VERSION 2): "first word" is not always the best word.
     #   Change the function so it returns the LONGEST word that is not a stop
@@ -72,6 +77,6 @@ if __name__ == "__main__":
 #
 # CHECKPOINT: type "my teacher assigned a gigantic project".
 #   Which word did your bot pick? Is that the word YOU would have picked?
-#
+#.   The bot picked assigned. I would have picked project because it is the most important noun.
 # CHALLENGE: The bot sometimes uses the same template twice in a row. Keep a
 #   variable called `last_template` and make sure the bot picks a different one.

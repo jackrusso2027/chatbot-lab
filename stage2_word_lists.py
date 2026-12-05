@@ -22,6 +22,7 @@ def clean_words(text):
         text = text.replace(ch, "")
     return text.split()                 # split on spaces -> list of words
 
+topics = []
 
 def get_reply(user_input):
     """The bot's brain: take the user's text, return a reply (a string)."""
@@ -29,10 +30,15 @@ def get_reply(user_input):
 
     for word in words:
         if word in RESPONSES:
-            return random.choice(RESPONSES[word])
+            topics.append(word)
+
             # TODO 2: What if the user mentions TWO topics ("school and sports")?
             # Right now the bot only answers the FIRST one. Could you collect
             # all the topics in a list instead, and then pick one at random?
+
+    if topics:
+        topic = random.choice(topics)
+        return random.choice(RESPONSES[topic])
 
     return random.choice(DEFAULT_RESPONSES)
 
@@ -52,6 +58,7 @@ if __name__ == "__main__":
 #
 # CHECKPOINT: type "this is hard". Does the bot still say "Hello"? (It should
 #             not. Why is that fixed now?)
+#      It does not because the bot is looking for whole words rather than letters
 #
 # THINK: type "I love my mom". The bot ignores "mom". Why? How could we teach
 #        it that "mom" belongs with "family"? (Stage 4 answers this.)
